@@ -1,5 +1,19 @@
 # EN→ZH Translation (Eole/OpenNMT) — Reproducible Docker Inference
 
+## Results snapshot (FLORES-101 en→zh)
+
+**Student model (final)**  
+- Params: **91,684,864 (~91.7M)**; INT8 size: **~90MB** (tokenizer ~2.5MB)  (see thesis)
+- Quality: **BLEU 22.6**, **COMET 0.814–0.815** (INT8)  
+- Speed:
+  - **~370 tokens/s** on AMD Ryzen R7 7800X3D (CPU, INT8)
+  - **~296 tokens/s (estimated)** on Snapdragon 8 Gen 3 (CPU, INT8)
+
+**Distillation efficiency (teacher data generation, 1M sentences)**  
+- Traditional KD: **313,820s → BLEU 19.6**
+- Sequence-level KD: **60,066s → BLEU 19.4**
+- **81% time saving** with only **0.2 BLEU** drop
+
 A reproducible English→Chinese translation pipeline built with Eole (OpenNMT family).  
 Includes a Dockerized inference entrypoint and model artifacts (released separately).
 
@@ -15,16 +29,17 @@ Includes a Dockerized inference entrypoint and model artifacts (released separat
 - Windows + Docker Desktop (or any OS with Docker)
 - (Optional) NVIDIA GPU for faster inference
 
-1) Download model artifacts
+## 1) Download model artifacts
+
 Download the 4 files from GitHub Releases* and put them into a local folder, e.g.:
 
-    ```text
-    artifacts/
-      model.00.safetensors
-      48k.model
-      vocab.json
-      config.json
-    ```
+  ```text
+  artifacts/
+    model.00.safetensors
+    48k.model
+    vocab.json
+    config.json
+  ```
 
 
 ## 2) Prepare input text
